@@ -1,0 +1,8 @@
+# Apple Silicon UEFI disk: ESP (systemd-boot + kernel) + ext4 root.
+# Boots under edk2 UEFI (UTM/QEMU) on Apple Silicon. Root expands on first boot.
+
+part /boot --source bootimg_efi --sourceparams="loader=systemd-boot" --ondisk vda --label ESP --active --align 1024 --use-uuid --size 128M
+
+part / --source rootfs --ondisk vda --fstype=ext4 --label asroot --align 1024 --use-uuid --exclude-path boot/
+
+bootloader --ptable gpt --timeout=3 --append="rootwait console=tty0 console=ttyAMA0,115200"
